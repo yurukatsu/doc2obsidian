@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import logging
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, Field
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from kreuzberg import ExtractionConfig
@@ -39,6 +42,7 @@ class KreuzbergParser(BaseDocumentParser):
     def parse(self, file_path: Path) -> ParseResult:
         from kreuzberg import extract_file_sync
 
+        logger.debug("kreuzberg parse_sync file=%s", file_path.name)
         result = extract_file_sync(file_path, config=self._config)
         return ParseResult(
             content=result.content,
@@ -49,6 +53,7 @@ class KreuzbergParser(BaseDocumentParser):
     async def aparse(self, file_path: Path) -> ParseResult:
         from kreuzberg import extract_file
 
+        logger.debug("kreuzberg parse_async file=%s", file_path.name)
         result = await extract_file(file_path, config=self._config)
         return ParseResult(
             content=result.content,

@@ -19,5 +19,8 @@ uv.lock
 # cache
 .ruff_cache/
 
+# Environment
+.env
+
 # Data
 samples/

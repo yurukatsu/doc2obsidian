@@ -1,6 +1,13 @@
-from doc2obsidian.api.schema.convert import ConvertRequest, ConvertResponse
+from doc2obsidian.api.schema.convert import (
+    ConvertResponse,
+    JobEnqueuedResponse,
+    JobStatus,
+    JobStatusResponse,
+)
 
 __all__ = [
-    "ConvertRequest",
     "ConvertResponse",
+    "JobEnqueuedResponse",
+    "JobStatus",
+    "JobStatusResponse",
 ]
